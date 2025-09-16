@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Animation</title>
+
+        <style type="text/css">
+            @keyframes colorChange{
+                0%{
+                    background: aqua;
+                    left: 0px;
+                    top: 0px;
+                }
+                25%{
+                    background: blue;
+                    left: 300px;
+                    top: 0px;
+
+                }
+                50%{
+                    background: chartreuse;
+                    left: 300px;
+                    top: 300px;
+                }
+                75%{
+                    background: darkorange;
+                    left: 0px;
+                    top: 300px;
+                }
+                100%{
+                    background: pink;
+                    left: 0px;
+                    top: 0px;
+
+                }
+            
+
+            }
+            .main{
+                width: 300px;
+                height: 300px;
+                background: red;
+                animation: colorChange 5s 3s infinite linear;
+                position: relative;
+            }
+            @keyframes truckLeftToright{
+                0%{
+                    left: -200px;
+                }
+                100%{
+                    left: 120%;
+                }
+            }
+            .truck{
+                position: fixed;
+                bottom: 0px;
+                left: -200px;
+                height: 50px;
+                width: 20px;
+                animation: truckLeftToright 10s 0s infinite linear;
+            }
+            button{
+                display: table;
+                margin: auto;
+                background: white;
+                font-size: 15px ;
+                font-weight: 700;
+                padding: 15px 25px;
+                position: relative;
+                border-radius: 10px;
+                border: 1px solid purple;
+            }
+            @keyframes waveEffect{
+                0%{
+                    transform: scale(1,1);
+                    opacity: 0;
+                }
+                50%{
+                   transform: scale(1.5,1.5);
+                    opacity: 0.5; 
+
+                }
+                100%{
+                    transform: scale(1,1);
+                    opacity: 0;
+                }
+            }
+            .wave{
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background: yellow;
+                border-radius: 10px;
+                left: 0px;
+                top: 0px;
+                opacity: 0; 
+                animation: waveEffect 3s 0s infinite linear;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="main"></div>
+        <div class="truck">
+            <img src="ajabkhan.jpeg" alt>
+        </div><br>
+        <button>Click me
+            <div class="wave"></div>
+        </button>
+        <br>
+        <br>
+        <br>
+        <br>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam
+            incidunt optio neque nam doloribus accusantium quasi quo ullam velit
+            rem dignissimos similique, nobis eius itaque suscipit ab architecto
+            impedit ad.</p>
+        <br>
+        <br>
+        <br>
+        <br />
+        <div>wellcome</div>
+        <div>
+            <div>Home</div>
+            <div>About</div>
+            <div>Course</div>
+            <div>Gallery</div>
+
+        </div>
+        <fieldset>
+            <legend>Enter Your Informations</legend>
+            <form action method>
+
+                <label for="text">name</label>
+                <br>
+                <input type="text" pattern="[a-zA-Z ]{3,40}" placeholder="name"
+                    name="uname">
+                <br />
+                <label for="email ">email</label>
+                <br />
+                <input type="email" placeholder="email" name="uemail">
+                <br />
+                <label for="phone">phone</label>
+                <input type="tel" pattern="[0-9]{10}"
+                    placeholder="enter phone number" name="uphone">
+                <br />
+                <label for="Messages">Message</label><br />
+                <textarea name id rows="10"></textarea>
+                <button type="submit">submite</button>
+                <br />
+                <label for="text">Gender</label>
+                <br />
+                <input type="radio" value="male" name="gender"> male
+                <input type="radio" value="female" name="gender"> femaile <br />
+
+                <label for="text">Course</label>
+                <input type="checkbox" value="php">PHP
+                <input type="checkbox" value="java">java
+                <input type="checkbox" value="python">Python
+                <br />
+                <label for="Photo"></label>
+                <input type="file" pattern="[pnj,jpg]">
+                <br />
+                <label for="Password">Password</label><br />
+                <input type="password" pattern="[a-zA-Z0-9]{5}"><br />
+                <label for="text">Country</label><br />
+                <select name="text" id>
+                    <option value>----select country----</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="Iran">Iran</option>
+                    <option value="Afg">Afg</option>
+                </select>
+                <br />
+                <br />
+                <label for="text">web programming</label>
+                <select name id>
+                    <optgroup label="Frontend">
+                        <option value>HTML</option>
+                        <option value>Css</option>
+                        <option value>Java</option>
+                    </optgroup>
+
+                    <optgroup label="backend">
+                        <option value>PHP</option>
+                        <option value="Node">Node</option>
+                        <option value>MYSQL</option>
+                    </optgroup>
+
+                </select>
+
+            </form>
+        </fieldset>
+        <fieldset>
+            <legend>HTML 5 Form Input</legend>
+            <form action>
+                <label for>number</label><br />
+                <input type="number" min="1" max="10">
+                <br>
+                <label for="Data">Data</label><br>
+                <input type="data">
+                <label for>time</label>
+                <input type="time">
+                <label for>week</label>
+                <input type="week">
+                <label for>Month</label>
+                <input type="month">
+                <label for>color</label>
+                <input type="color">
+                <button>Sava</button>
+                <input type="reset" value="Reset">
+            </form>
+        </fieldset>
+        <iframe
+            src="https://www.google.com/search?q=google+translate&oq=&gs_lcrp=EgZjaHJvbWUqCQgAECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyCQgCECMYJxjqAjIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyCQgFECMYJxjqAjIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQ4xMDUwMTYzNjY2ajBqN6gCCLACAfEFhsPtQdm52o_xBYbD7UHZudqP&sourceid=chrome&ie=UTF-8"
+            frameborder="0" width="100%" height="300"></iframe>
+    </body>
+</html>
+2;42;44

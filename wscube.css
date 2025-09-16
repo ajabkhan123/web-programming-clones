@@ -1,0 +1,100 @@
+/* * {
+  margin: 0px;
+  padding: 0px;
+  text-decoration: none;
+  font-family: sans-serif;
+  list-style: none;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0px 2px 10px 0px #ccc;
+}
+.headerLeft {
+  width: 48%;
+  margin-left: 2px;
+  align-items: center;
+
+  justify-content: space-between;
+  display: flex;
+}
+.mean > ul {
+  display: flex;
+  justify-content: space-evenly;
+  /* gap: 30px; */
+/* }
+.mean > ul > li a {
+  font-size: 18px;
+  font-weight: bold;
+  color: black;
+}
+
+.headerRight {
+  width: 45%;
+  display: flex;
+  align-items: center;
+}
+.headerRight form {
+  width: 70%;
+  display: flex;
+}
+.headerRight form button {
+  width: 20%;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+}
+.headerRight form button:hover {
+  background: rgb(240, 101, 101);
+  color: blue;
+}
+.headerRight form input {
+  width: 90%;
+  height: 20px;
+  border-radius: 4px;
+  border: none;
+}
+.headerRight form input:hover {
+  background: rgb(240, 101, 101);
+  color: blue;
+}
+.banner {
+  width: 100%;
+  margin-top: 50px;
+}
+.banner img {
+  width: 100%;
+  height: 300px;
+}
+.catager {
+  height: 300px;
+  width: 100%;
+  background: whitesmoke;
+  box-shadow: 0px 2px 10px 0px #ccc;
+  /* display: flex; */
+/* } */
+/* h3 { */
+/* margin-top: 50px; */
+/* margin-left: 50px; */
+/* margin: 10px; */
+/* } */
+/* .images {
+  display: flex;
+  width: 100%;
+}
+.images img {
+  display: flex;
+  height: 200px;
+}
+.branditems {
+  width: 17%;
+  margin-top: 50px;
+  display: flex;
+  gap: 21px;
+  box-shadow: 0px 2px 10px 0px #ccc; */
+/* } */
+/* .branditems img {
+  width: 100%;
+} */

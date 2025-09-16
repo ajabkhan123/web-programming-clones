@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.nav {
+  height: 150px;
+  width: auto;
+  color: aqua;
+  background: chartreuse;
+  display: flex;
+  text-align: center;
+  justify-content: space-evenly;
+  justify-items: center;
+  /* justify-self: center; */
+}
+.logo img {
+  margin-top: 3px;
+  height: 140px;
+  width: auto;
+}
+.nav-count {
+  margin: 40px 50px;
+  display: flex;
+  text-align: center;
+  justify-items: center;
+  justify-content: space-evenly;
+  gap: 40px;
+}
+ul li a {
+  text-decoration: none;
+  list-style: none;
+  gap: 10%;
+}
+ul {
+  text-decoration: none;
+  list-style: none;
+}
+.nav-count a {
+  color: brown;
+  /* background: darkmagenta; */
+  font-weight: 700;
+  /* display: flex; */
+  display: inline-block;
+  align-items: center;
+  justify-content: space-evenly;
+  justify-items: center;
+  margin: 20px;
+  gap: 20%;
+  font-size: 20px;
+}
+/* .input { */
+/* color: gold;
+  height: 15px;
+  width: auto; */
+/* } */
+.inp {
+  height: 30px;
+  font-weight: 100;
+  font-size: 15px;
+  border-radius: 10px;
+  text-align: center;
+  align-items: center;
+  justify-items: center;
+  justify-content: center;
+  border: none;
+}
+button {
+  font-weight: 100;
+  font-size: 15px;
+  border: none;
+  color: aqua;
+  height: 30px;
+  border-radius: 10px;
+  background: darkorange;
+}
+.input {
+  text-align: center;
+  align-items: center;
+  justify-items: center;
+  justify-content: center;
+  margin: 15px;
+}

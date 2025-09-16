@@ -1,0 +1,49 @@
+table {
+  /* display: flex; */
+  width: 80%;
+  margin: 10px 20px;
+  /* margin-top: 0; */
+  padding: 20px;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  border: 2px solid aqua;
+  /* border-radius: 10px; */
+}
+h1 {
+  width: 77%;
+  margin: 10px 20px;
+  padding: 20px;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  border: 2px solid rgb(255, 0, 157);
+}
+h1:hover {
+  background: aqua;
+  color: red;
+}
+tr th {
+  border: 2px solid rgb(13, 228, 53);
+  border-radius: 10px;
+}
+tr td {
+  border: 2px solid red;
+  margin: 0 0;
+  padding: 10;
+  border-radius: 10px;
+}
+.head {
+  background: darkorange;
+}
+.head:hover {
+  background: purple;
+  color: darkorange;
+}
+.foot {
+  background: rgb(28, 28, 209);
+}
+.foot:hover {
+  background: magenta;
+  color: whitesmoke;
+}

@@ -1,0 +1,37 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+header{
+    display: flex;
+    background-color: brown;
+    height: 80px;
+    width: 100%;
+    padding: 1rem 2rem;
+}
+img{
+    height: 80px;
+    
+}
+nav {
+    margin-left: 500px;
+    
+}
+nav ul{
+    list-style: none;
+    display: flex;
+}
+nav a{
+    color: white;
+    margin: 20px;
+    text-decoration: none;
+}
+.search{
+    display: flex;
+    margin-top: 20px;
+
+}
+.search input{
+    border: none;
+   border-radius: 5px;
+}

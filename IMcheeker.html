@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>IMEI Checker System</title>
+        <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .success { background: #d4edda; color: #155724; }
+    .error { background: #f8d7da; color: #721c24; }
+    .warning { background: #fff3cd; color: #856404; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .actions button {
+      margin: 2px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    footer a {
+      color: #4CAF50;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      header, .container {
+        padding: 15px;
+      }
+      th, td {
+        font-size: 12px;
+      }
+    }
+  </style>
+    </head>
+    <body>
+        <!-- Header -->
+        <header>
+            <h1>📱 IMEI Checker</h1>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">Add IMEI</a>
+                <a href="#">Search</a>
+                <a href="#">Database</a>
+            </nav>
+        </header>
+
+        <!-- Main Section -->
+        <div class="container">
+            <h2>Advanced IMEI Checker System</h2>
+
+            <!-- Add IMEI Form -->
+            <label>IMEI Number</label>
+            <input type="text" id="imeiInput" placeholder="Enter 15-digit IMEI">
+
+            <label>Brand</label>
+            <input type="text" id="brandInput" placeholder="Enter phone brand">
+
+            <label>Model</label>
+            <input type="text" id="modelInput" placeholder="Enter phone model">
+
+            <label>Owner Name</label>
+            <input type="text" id="ownerInput" placeholder="Enter owner name">
+
+            <label>Purchase Date</label>
+            <input type="date" id="dateInput">
+
+            <label>Status</label>
+            <select id="statusInput">
+                <option value="Registered">✅ Registered</option>
+                <option value="Stolen">🚨 Stolen</option>
+                <option value="Blocked">❌ Blocked</option>
+                <option value="Unknown">❓ Unknown</option>
+            </select>
+
+            <button onclick="addIMEI()">Add IMEI</button>
+
+            <!-- Search Section -->
+            <input type="text" id="searchInput" placeholder="Search IMEI">
+            <button onclick="searchIMEI()">Search</button>
+
+            <!-- Result Box -->
+            <div id="result" class="result"></div>
+
+            <!-- IMEI Table -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>IMEI</th>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Owner</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="imeiTable"></tbody>
+            </table>
+
+            <!-- Export/Import -->
+            <button onclick="exportDB()">⬇ Export Database</button>
+            <input type="file" id="importFile" onchange="importDB(event)">
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 IMEI Checker | All Rights Reserved</p>
+            <p>Contact: support@imeichecker.com</p>
+        </footer>
+
+        <script>
+    // Load IMEIs from localStorage
+    let imeiDatabase = JSON.parse(localStorage.getItem("imeiDB")) || [];
+
+    // Validate IMEI (15 digits)
+    function isValidIMEI(imei) {
+      return /^[0-9]{15}$/.test(imei);
+    }
+
+    // Add IMEI
+    function addIMEI() {
+      const imei = document.getElementById("imeiInput").value.trim();
+      const brand = document.getElementById("brandInput").value.trim();
+      const model = document.getElementById("modelInput").value.trim();
+      const owner = document.getElementById("ownerInput").value.trim();
+      const date = document.getElementById("dateInput").value;
+      const status = document.getElementById("statusInput").value;
+
+      if (!isValidIMEI(imei)) return showMessage("Invalid IMEI! Must be 15 digits.", "error");
+      if (!brand || !model || !owner || !date) return showMessage("All fields are required!", "warning");
+
+      const exists = imeiDatabase.find(item => item.imei === imei);
+      if (exists) return showMessage("IMEI already exists ⚠️", "warning");
+
+      imeiDatabase.push({ imei, brand, model, owner, date, status });
+      localStorage.setItem("imeiDB", JSON.stringify(imeiDatabase));
+
+      showMessage("IMEI Added Successfully ✅", "success");
+      clearForm();
+      displayTable();
+    }
+
+    // Search IMEI
+    function searchIMEI() {
+      const search = document.getElementById("searchInput").value.trim();
+      if (!isValidIMEI(search)) return showMessage("Invalid IMEI for search!", "error");
+
+      const found = imeiDatabase.find(item => item.imei === search);
+      if (found) {
+        showMessage(`IMEI Found ✅ | Brand: ${found.brand}, Model: ${found.model}, Owner: ${found.owner}, Date: ${found.date}, Status: ${found.status}`, "success");
+      } else {
+        showMessage("IMEI Not Found ❌ (Status: Unknown)", "error");
+      }
+    }
+
+    // Delete IMEI
+    function deleteIMEI(imei) {
+      imeiDatabase = imeiDatabase.filter(item => item.imei !== imei);
+      localStorage.setItem("imeiDB", JSON.stringify(imeiDatabase));
+      showMessage("IMEI Deleted 🗑️", "warning");
+      displayTable();
+    }
+
+    // Export Database
+    function exportDB() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(imeiDatabase));
+      const dlAnchor = document.createElement("a");
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "imei_database.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+    }
+
+    // Import Database
+    function importDB(event) {
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        imeiDatabase = JSON.parse(e.target.result);
+        localStorage.setItem("imeiDB", JSON.stringify(imeiDatabase));
+        displayTable();
+        showMessage("Database Imported Successfully ✅", "success");
+      };
+      reader.readAsText(file);
+    }
+
+    // Show Messages
+    function showMessage(msg, type) {
+      const result = document.getElementById("result");
+      result.textContent = msg;
+      result.className = `result ${type}`;
+    }
+
+    // Display IMEI Table
+    function displayTable() {
+      const table = document.getElementById("imeiTable");
+      table.innerHTML = "";
+      imeiDatabase.forEach(item => {
+        table.innerHTML += `
+          <tr>
+            <td>${item.imei}</td>
+            <td>${item.brand}</td>
+            <td>${item.model}</td>
+            <td>${item.owner}</td>
+            <td>${item.date}</td>
+            <td>${item.status}</td>
+            <td class="actions">
+              <button onclick="deleteIMEI('${item.imei}')">Delete</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // Clear Form
+    function clearForm() {
+      document.getElementById("imeiInput").value = "";
+      document.getElementById("brandInput").value = "";
+      document.getElementById("modelInput").value = "";
+      document.getElementById("ownerInput").value = "";
+      document.getElementById("dateInput").value = "";
+      document.getElementById("statusInput").value = "Registered";
+    }
+
+    // Load table on start
+    displayTable();
+  </script>
+    </body>
+</html>

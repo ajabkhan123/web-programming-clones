@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Loging</title>
+    </head>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            font-family: sans-serif;
+            box-sizing: border-box;
+        }
+        .classModel{
+            width: 30%;
+            height: 100vh;
+            background: #ccc;
+            position: fixed;
+            transition: 0.5s;
+            right: -500px;
+            padding: 40px;
+
+        }
+        .classModel span{
+            font-size: 30px;
+            cursor: pointer;
+            color: #000;
+        }
+        .headingModel h3{
+            font-size: 18px;
+        }
+        .headingModel{
+            display: flex;
+            margin-top: 50px;
+            justify-content: space-between;
+        }
+        .classModel form{
+            margin-top: 40px;
+        }
+        .classModel form label{
+            display: block ;
+        }
+        .classModel form input{
+            width: 100%;
+            height: 40px;
+            border-radius: 5px;
+            margin-top: 10px;
+
+        }
+        .classModel form button{
+            width: 100%;
+            margin-top: 30px;
+            color: white;
+            font-size: 25px;
+            background: #194cff;
+            border: none;
+        }
+        .classModel form  p{
+            margin-top: 20px;
+            font-size: 15px;
+        }
+        .showModel{
+            right: 0px;
+            
+        }
+    </style>
+    <body>
+        <div class="classModel showModel">
+            <span>&times;</span>
+            <div class="headingModel">
+                <h3>Login</h3>
+                <p>Use email, instead</p>
+            </div>
+            <form action>
+                <label for>Mobile Numbers</label>
+                <input type="text">
+                <button id="login">Login</button>
+                <p>Don't hava an account? <a href>Creacte an account</a></p>
+            </form>
+
+        </div>
+        <button>loging</button>
+    </body>
+    <script>
+        let loginBtn=document.querySelector("#login")
+        let loginModalElement =document.querySelector(".classModel")
+        loginBtn.addEventListener('click',()=>{
+            loginModalElement.classList.add('showModal')
+        })
+    </script>
+</html>

@@ -1,0 +1,230 @@
+.nvabar{
+    background-color: aqua;
+    height: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    
+
+}
+.nvabar a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    background-color: red;
+
+}
+li {
+    list-style: none;
+}
+.bordar {
+    border: 1px solid black;
+    padding: 10px;
+    margin: 10px;
+    background-color: lightblue;
+}
+.bordar:hover {
+    background-color: lightgreen;
+}
+a:hover {
+    background-color: yellow;
+    color: black;
+    border: black 1px solid;
+}
+.couter{
+    height: 350px;
+    width: 300px;
+    background-color: red;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    /* transition-property: all;
+    transition-duration: 2s;
+    transition-timing-function: steps(5); */
+    /* transform: rotate(45deg); */
+    /* transform: scale(
+    1.5); */
+    
+
+}
+.inner{
+    height: 200px;
+    width: 150px;
+    background-color: green;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    transition-property: all;
+    transition-duration: 3s;
+    font-size: 20px;
+    /* transform: rotate(90deg); */
+    transform: scale(1.2);
+
+
+}
+.couter:hover {
+    background-color: blue;
+    color: yellow;
+}
+.inner:hover {
+    background-color: orange;
+    color: black;
+}
+.one{
+    height: 100px;
+    width: 100px;
+    background-color: purple;
+    display: flex;
+    justify-content: center;
+    margin-top: 400px;
+    margin-left: 90px;
+
+    align-items: center;
+    border: 2px solid black;
+
+}
+@media (width :600px){
+    .one{
+        background-color: red;
+
+    }
+}
+@media (min-width:600px){
+    .one{
+        background-color: lawngreen;
+
+    }
+}
+@media (max-width:200px) and (max-width:500px){
+    .one{
+        background-color: blue;
+
+    }
+}
+.two{
+    height: 100px;
+    width: 100px;
+    background-color: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+    border: 2px solid black;
+    margin-left: 90px;
+
+}
+@media (max-width: 600px) {
+    .two {
+        background-color: green
+    }
+}
+@media (min-width: 300px) and
+(max-width: 400px) {
+    .two {
+        background-color: orange
+    }
+}
+@media (min-width: 400px) and (max-width: 600px) {
+    .two {
+        background-color: purple
+    }
+}
+@media (min-width: 600px) {
+    .two {
+        background-color: yellow
+    }
+}
+.three{
+    height: 100px;
+    width: 100px;
+    background-color: rgb(243, 20, 172);
+    justify-content: center;
+    align-items: center;
+    border: 2px solid black;
+    /* transition-property: all;
+    
+    transition-duration: 2s;
+    font-size: 15px;
+    transition-timing-function: steps(2, end); */
+    /* transition: all 2s ease-in-out; */
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+    justify-content: center;
+    justify-items: center;
+    margin-top: 100px;
+    margin-left: 90px;
+    border-radius: 50%;
+    top: 100px;
+    left: 100px;
+    /* animation-name: colorAnimate;
+    animation-duration: 0.25s; */
+    /* animation-timing-function: initial; */
+    /* animation-delay: 0s;
+    animation-iteration-count: infinite; */
+    animation: colorAnimate 2s ease-in 0s infinite normal;
+
+}
+@keyframes colorAnimate{
+    from{
+        left: 0px;
+        background-color: yellow;
+    }
+    to{
+        left: 200px;
+        background-color: red;
+        color: fuchsia;
+    }
+}
+/* @keyframes colorAnimate {
+    form { background-color: rgb(243, 20, 172);}
+    to { background-color: rgb(12, 191, 33);}
+} */
+/* .three:hover {
+    background-color: rgb(20, 243, 20);
+    color: rgb(229, 9, 9);
+    font-size: 15px; */
+/* } */
+/* .three:active {
+    background-color: pink;
+    color: darkmagenta;
+} */
+.loader{
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    /* background-color: chartreuse; */
+    text-align: center;
+    justify-content: center;
+    justify-items: center;
+    border: 10px solid pink;
+    border-top: 5px solid red;
+    animation: spinAnimate 3s ease-in-out 0s infinite normal;
+}
+@keyframes spinAnimate{
+    form{
+       
+        transform:  rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
